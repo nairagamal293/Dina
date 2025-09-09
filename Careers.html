@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوظائف - شركتنا</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* ✅ Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(15, 15, 15, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 8px #00ffcc, 0 0 15px #00e6b8;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.3s;
+      text-shadow: 0 0 5px #00b3ff;
+    }
+
+    nav ul li a:hover {
+      color: #00ffcc;
+      text-shadow: 0 0 8px #00ffcc, 0 0 12px #00b3ff;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 120px 20px 50px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc, 0 0 20px #00b3ff;
+    }
+
+    .job-description {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 35px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .job-description:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+      color: #00e6b8;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin: 8px 0;
+      padding: 5px 0;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    input, textarea, button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #00ffcc, #00b3ff);
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00e6b8, #0099e6);
+    }
+
+    /* ✅ Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: rgba(15,15,15,0.7);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(6px);
+      color: #aaa;
+    }
+
+    footer a {
+      color: #00ffcc;
+      margin: 0 10px;
+      text-decoration: none;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    footer a:hover {
+      color: #00b3ff;
+      text-shadow: 0 0 8px #00ffcc, 0 0 12px #00b3ff;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navbar -->
+  <nav>
+    <div class="logo">شركتنا</div>
+    <ul>
+      <li><a href="#">الرئيسية</a></li>
+      <li><a href="#">من نحن</a></li>
+      <li><a href="#">الوظائف</a></li>
+      <li><a href="#">تواصل معنا</a></li>
+    </ul>
+  </nav>
+
+  <div class="content">
+    <h1>انضم إلى فريقنا</h1>
+    
+    <div class="job-description">
+      <h2>مطور واجهات أمامية (Frontend Developer)</h2>
+      <p>
+        نبحث عن <b>مطور واجهات أمامية</b> موهوب للانضمام إلى فريقنا.  
+        ستعمل على تطوير مواقع وتطبيقات ويب عصرية، والتعاون مع فريق التصميم لبناء واجهات تفاعلية حديثة.
+      </p>
+      <ul>
+        <li>🔹 إجادة HTML, CSS, JavaScript</li>
+        <li>🔹 خبرة مع React أو Angular</li>
+        <li>🔹 القدرة على حل المشكلات بطرق مبتكرة</li>
+      </ul>
+    </div>
+
+    <form>
+      <input type="text" placeholder="الاسم الكامل" required>
+      <input type="email" placeholder="البريد الإلكتروني" required>
+      <input type="url" placeholder="رابط السيرة الذاتية (Google Drive أو غيره)" required>
+      <textarea rows="5" placeholder="رسالتك"></textarea>
+      <button type="submit">قدّم الآن</button>
+    </form>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 جميع الحقوق محفوظة | شركتنا</p>
+    <div>
+      <a href="#">فيسبوك</a> |
+      <a href="#">لينكدإن</a> |
+      <a href="#">تويتر</a>
+    </div>
+  </footer>
+
+  <!-- خلفية 3D -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const spheres = [];
+    const geometry = new THREE.SphereGeometry(0.2, 32, 32);
+    const material = new THREE.MeshStandardMaterial({ color: 0x00ffcc, transparent: true, opacity: 0.6 });
+
+    for (let i = 0; i < 30; i++) {
+      const sphere = new THREE.Mesh(geometry, material);
+      sphere.position.set(
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 12
+      );
+      spheres.push(sphere);
+      scene.add(sphere);
+    }
+
+    const light = new THREE.PointLight(0xffffff, 1.2);
+    light.position.set(5, 5, 5);
+    scene.add(light);
+
+    camera.position.z = 6;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      spheres.forEach((s, i) => {
+        s.rotation.x += 0.01;
+        s.rotation.y += 0.01;
+        s.position.y += Math.sin(Date.now() * 0.001 + i) * 0.002;
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

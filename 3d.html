@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Cube Navigation Website</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(0, 0, 0, 0.8);
+      position: fixed;
+      width: 100%;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white !important;
+      font-weight: 500;
+    }
+
+    /* 3D Scene */
+    #cube-container {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      margin-top: 56px; /* navbar height */
+    }
+
+    canvas {
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 20px;
+      min-height: 100vh;
+    }
+
+    #home { background: #222; }
+    #about { background: #333; }
+    #services { background: #444; }
+    #contact { background: #555; }
+
+    /* Footer */
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">3D Site</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cube Section -->
+  <div id="cube-container"></div>
+
+  <!-- Content Sections -->
+  <section id="home">
+    <div class="container text-center">
+      <h1>Welcome to Home</h1>
+      <p>This is the home section</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container text-center">
+      <h1>About Us</h1>
+      <p>Information about our company...</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container text-center">
+      <h1>Our Services</h1>
+      <p>Details about services offered...</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container text-center">
+      <h1>Contact Us</h1>
+      <p>Get in touch...</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 My 3D Website | All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+
+  <script>
+    // Setup Scene
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({antialias: true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.getElementById("cube-container").appendChild(renderer.domElement);
+
+    // Cube Textures
+    const sections = ["Home", "About", "Services", "Contact"];
+    const canvasTextures = sections.map(text => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#111";
+      ctx.fillRect(0,0,256,256);
+      ctx.fillStyle = "white";
+      ctx.font = "bold 32px Poppins";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 128, 128);
+      return new THREE.CanvasTexture(canvas);
+    });
+
+    const materials = canvasTextures.map(tex => new THREE.MeshBasicMaterial({ map: tex }));
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(3,3,3), materials);
+    scene.add(cube);
+
+    camera.position.z = 5;
+
+    // Animation Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.x += 0.01;
+      cube.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Handle Clicks
+    const raycaster = new THREE.Raycaster();
+    const mouse = new THREE.Vector2();
+
+    window.addEventListener("click", (event) => {
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+      raycaster.setFromCamera(mouse, camera);
+      const intersects = raycaster.intersectObject(cube);
+
+      if (intersects.length > 0) {
+        const faceIndex = Math.floor(intersects[0].faceIndex / 2); // which face clicked
+        const target = sections[faceIndex].toLowerCase();
+        document.getElementById(target).scrollIntoView({behavior: "smooth"});
+      }
+    });
+
+    // Responsive
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="شركة متخصصة في دراسات الجدوى والاستشارات الاقتصادية">
+    <title>شركة دراسات الجدوى المحترفة</title>
+    
+    <!-- Bootstrap 5 RTL -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts for Arabic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            /* Dark mode colors (default) */
+            --primary-color: #0c2340;  /* الأزرق الداكن من الشعار */
+            --secondary-color: #1e5793;  /* الأزرق المتوسط من الشعار */
+            --tertiary-color: #2989d8;  /* الأزرق الفاتح من الشعار */
+            --accent-color: #2ecc71;  /* الأخضر/التركواز للنمو */
+            --text-color: #f5f5f5;
+            --text-secondary: #d0d0d0;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --navbar-bg: rgba(12, 35, 64, 0.85);
+            --section-bg: #0c2340;
+            --footer-bg: linear-gradient(180deg, #0c2340 0%, #1e5793 100%);
+            --hero-bg: linear-gradient(135deg, #0c2340 0%, #1e5793 100%);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(255, 255, 255, 0.1);
+            --input-border: rgba(255, 255, 255, 0.3);
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Light mode colors */
+        [data-theme="light"] {
+            --primary-color: #f5f5f5;  /* خلفية فاتحة */
+            --secondary-color: #e0e0e0;  /* رمادي فاتح */
+            --tertiary-color: #2989d8;  /* الأزرق الفاتح من الشعار */
+            --accent-color: #2ecc71;  /* الأخضر/التركواز للنمو */
+            --text-color: #333333;  /* نص داكن */
+            --text-secondary: #666666;  /* نص ثانوي */
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --navbar-bg: rgba(255, 255, 255, 0.95);
+            --section-bg: #f5f5f5;
+            --footer-bg: linear-gradient(180deg, #e0e0e0 0%, #f0f0f0 100%);
+            --hero-bg: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --input-border: rgba(0, 0, 0, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%232ecc71" d="M16,1 C8,1 2,7 2,15 C2,23 8,29 16,29 C24,29 30,23 30,15 C30,7 24,1 16,1 Z M16,3 C22.6,3 28,8.4 28,15 C28,21.6 22.6,27 16,27 C9.4,27 4,21.6 4,15 C4,8.4 9.4,3 16,3 Z M16,6 C11,6 7,10 7,15 C7,20 11,24 16,24 C21,24 25,20 25,15 C25,10 21,6 16,6 Z"/></svg>') 16 16, auto;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        /* Glassmorphism effect */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+        
+        /* Theme toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: var(--secondary-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-right: 15px;
+        }
+        
+        .theme-toggle-slider {
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        [data-theme="light"] .theme-toggle-slider {
+            transform: translateX(-30px);
+        }
+        
+        .theme-toggle i {
+            font-size: 14px;
+            color: var(--tertiary-color);
+        }
+        
+        /* Navbar styles */
+        .navbar {
+            background-color: var(--navbar-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: background-color 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+            margin-left: 10px;
+        }
+        
+        .nav-link {
+            color: var(--text-color);
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            right: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--hero-bg);
+            transition: background 0.3s ease;
+        }
+        
+        #tree-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-logo {
+            max-width: 150px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+        
+        [data-theme="light"] .hero-logo {
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.2));
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px var(--shadow-color);
+            background: linear-gradient(90deg, var(--tertiary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .btn-custom {
+            background: linear-gradient(90deg, var(--tertiary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.4);
+            color: white;
+        }
+        
+        /* Section styles */
+        .section {
+            padding: 80px 0;
+            background-color: var(--section-bg);
+            transition: background-color 0.3s ease;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--tertiary-color), var(--accent-color));
+            bottom: -15px;
+            right: 50%;
+            transform: translateX(50%);
+        }
+        
+        .card-custom {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 var(--shadow-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-color);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+        
+        .card-custom p {
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+        
+        /* Form styles */
+        .form-control {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background-color: var(--input-bg);
+            border-color: var(--tertiary-color);
+            color: var(--text-color);
+            box-shadow: 0 0 0 0.25rem rgba(41, 137, 216, 0.25);
+        }
+        
+        .form-label {
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+        
+        .btn-outline-light {
+            color: var(--text-color);
+            border-color: var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-light:hover {
+            color: white;
+            background-color: var(--tertiary-color);
+            border-color: var(--tertiary-color);
+        }
+        
+        /* Accordion styles */
+        .accordion-button {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: var(--card-bg);
+            color: var(--accent-color);
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--accent-color);
+        }
+        
+        .accordion-body {
+            background-color: var(--card-bg);
+            color: var(--text-secondary);
+        }
+        
+        .accordion-item {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            padding: 50px 0 20px;
+            transition: background 0.3s ease;
+        }
+        
+        .footer-logo {
+            max-width: 120px;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-right: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand img {
+                height: 30px;
+            }
+            
+            .theme-toggle {
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://z-cdn-media.chatglm.cn/files/9fe8bdf2-6223-4cd6-869c-cfd6c46d643e_pasted_image_1757246251977.png?auth_key=1788782635-e329842fa0584badbd2e68ea163b89b6-0-b1451976198f21f7bdd545e98c7f7411" alt="شعار شركة دراسات الجدوى">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">خدماتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blogs">المدونة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#careers">الوظائف</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#activities">الأنشطة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#news">الأخبار</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">المزايا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                    <li class="nav-item d-flex align-items-center">
+                        <div class="theme-toggle" id="theme-toggle">
+                            <div class="theme-toggle-slider">
+                                <i class="fas fa-moon" id="theme-icon"></i>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Tree -->
+    <section id="home" class="hero">
+        <div id="tree-container"></div>
+        <div class="hero-content">
+            <img src="https://z-cdn-media.chatglm.cn/files/9fe8bdf2-6223-4cd6-869c-cfd6c46d643e_pasted_image_1757246251977.png?auth_key=1788782635-e329842fa0584badbd2e68ea163b89b6-0-b1451976198f21f7bdd545e98c7f7411" alt="شعار شركة دراسات الجدوى" class="hero-logo">
+            <h1>دراسات الجدوى الاحترافية</h1>
+            <p>نقدم حلولًا متكاملة لدراسات الجدوى والاستشارات الاقتصادية لمساعدتك في اتخاذ قرارات استثمارية واثقة</p>
+            <a href="#services" class="btn btn-custom">اكتشف خدماتنا</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">من نحن</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="card-custom">
+                        <h3 class="card-title">رؤيتنا ورسالتنا</h3>
+                        <p>نحن شركة رائدة في مجال دراسات الجدوى والاستشارات الاقتصادية، نسعى لتقديم حلول مبتكرة تساعد عملاءنا على تحقيق أهدافهم الاستثمارية بثقة واقتدار.</p>
+                        <p>تتمثل رسالتنا في تقديم تحليلات دقيقة وشاملة تدعم عملية اتخاذ القرار، مع الالتزام بأعلى معايير الجودة والمهنية في كل ما نقوم به.</p>
+                        <a href="#contact" class="btn btn-custom mt-3">تواصل معنا</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-custom">
+                        <h3 class="card-title">لماذا تختارنا؟</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-3"><i class="fas fa-check-circle text-success ms-2"></i> فريق من الخبراء والمتخصصين</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success ms-2"></i> خبرة تمتد لأكثر من 15 عامًا</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success ms-2"></i> منهجيات علمية معتمدة عالميًا</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success ms-2"></i> حلول مخصصة لكل عميل</li>
+                            <li class="mb-3"><i class="fas fa-check-circle text-success ms-2"></i> دعم متكامل قبل وبعد تقديم الخدمة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">خدماتنا</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="card-title">دراسات الجدوى المالية</h3>
+                        <p>تحليل شامل للجدوى المالية للمشاريع،包括 التكاليف الاستثمارية والتدفقات النقدية المتوقعة ومعدلات العائد.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <h3 class="card-title">دراسات الجدوى الفنية</h3>
+                        <p>تقييم الجوانب الفنية للمشاريع،包括 المتطلبات التشغيلية والتكنولوجية والقدرة الإنتاجية.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="card-title">دراسات السوق</h3>
+                        <p>تحليل دقيق للسوق المستهدف،包括 حجم السوق والمنافسين والفرص المتاحة والتحديات المحتملة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3 class="card-title">الاستشارات القانونية</h3>
+                        <p>تقديم المشورة القانونية المتعلقة بالمشاريع الاستثمارية،包括 المتطلبات التشريعية والتراخيز اللازمة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="card-title">دراسات الأثر البيئي</h3>
+                        <p>تقييم الآثار البيئية للمشاريع المقترحة ووضع خطط للتخفيف من أي آثار سلبية محتملة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <div class="card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="card-title">استشارات إدارة المشاريع</h3>
+                        <p>تقديم الدعم الفني والإداري لضمان تنفيذ المشاريع بكفاءة وفعالية وفقًا للخطط الموضوعة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section id="blogs" class="section">
+        <div class="container">
+            <h2 class="section-title">المدونة</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top mb-3" alt="صورة المقال">
+                        <h3 class="card-title">أهمية دراسات الجدوى في نجاح المشاريع</h3>
+                        <p class="text-muted small mb-2">15 مايو 2023</p>
+                        <p>تستعرض هذه المقالة أهمية إجراء دراسات الجدوى الشاملة قبل الشروع في تنفيذ أي مشروع استثماري.</p>
+                        <a href="#" class="btn btn-sm btn-outline-light mt-2">اقرأ المزيد</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top mb-3" alt="صورة المقال">
+                        <h3 class="card-title">اتجاهات الاستثمار في 2023</h3>
+                        <p class="text-muted small mb-2">2 أبريل 2023</p>
+                        <p>نستعرض في هذه المقالة أبرز القطاعات الاستثمارية الواعدة خلال العام الحالي والفرص المتاحة فيها.</p>
+                        <a href="#" class="btn btn-sm btn-outline-light mt-2">اقرأ المزيد</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-custom">
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top mb-3" alt="صورة المقال">
+                        <h3 class="card-title">كيفية إدارة المخاطر في المشاريع الاستثمارية</h3>
+                        <p class="text-muted small mb-2">18 مارس 2023</p>
+                        <p>تقدم هذه المقالة إرشادات عملية حول كيفية تحديد وتقييم وإدارة المخاطر المحتملة في المشاريع الاستثمارية.</p>
+                        <a href="#" class="btn btn-sm btn-outline-light mt-2">اقرأ المزيد</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-custom">عرض جميع المقالات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="section">
+        <div class="container">
+            <h2 class="section-title">الوظائف</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card-custom">
+                        <h3 class="card-title text-center mb-4">انضم إلى فريقنا</h3>
+                        <p class="text-center mb-4">نحن دائمًا نبحث عن المواهب المتميزة للانضمام إلى فريقنا من الخبراء. إذا كنت تملك الشغف والمعرفة في مجال الاستشارات الاقتصادية ودراسات الجدوى، فنحن نرحب بك.</p>
+                        
+                        <div class="accordion" id="careersAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                        مستشار اقتصادي أول
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
+                                    <div class="accordion-body">
+                                        <h5>المتطلبات:</h5>
+                                        <ul>
+                                            <li>خبرة لا تقل عن 7 سنوات في مجال الاستشارات الاقتصادية</li>
+                                            <li>درجة الماجستير في الاقتصاد أو إدارة الأعمال</li>
+                                            <li>مهارات تحليلية قوية وقدرة على إعداد التقارير الفنية</li>
+                                            <li>إجادة اللغة العربية والإنجليزية</li>
+                                        </ul>
+                                        <a href="#" class="btn btn-sm btn-custom mt-2">قدم الآن</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                        محلل مالي
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
+                                    <div class="accordion-body">
+                                        <h5>المتطلبات:</h5>
+                                        <ul>
+                                            <li>خبرة لا تقل عن 3 سنوات في التحليل المالي</li>
+                                            <li>درجة البكالوريوس في المالية أو المحاسبة أو الاقتصاد</li>
+                                            <li>مهارات متقدمة في استخدام برامج التحليل المالي</li>
+                                            <li>قدرة على العمل ضمن فريق وتحت الضغط</li>
+                                        </ul>
+                                        <a href="#" class="btn btn-sm btn-custom mt-2">قدم الآن</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                        باحث سوق
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
+                                    <div class="accordion-body">
+                                        <h5>المتطلبات:</h5>
+                                        <ul>
+                                            <li>خبرة لا تقل عن 2 سنوات في أبحاث السوق</li>
+                                            <li>درجة البكالوريوس في التسويق أو الإحصاء أو مجال ذي صلة</li>
+                                            <li>مهارات قوية في جمع وتحليل البيانات</li>
+                                            <li>معرفة بأساليب البحث الكمي والنوعي</li>
+                                        </ul>
+                                        <a href="#" class="btn btn-sm btn-custom mt-2">قدم الآن</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="section">
+        <div class="container">
+            <h2 class="section-title">أنشطتنا</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="card-title">ورش العمل والدورات التدريبية</h3>
+                        <p>ننظم بانتظام ورش عمل ودورات تدريبية متخصصة في مجال دراسات الجدوى والاستثمار، بهدف تعزيز المعرفة والمهارات لدى المهتمين بهذا المجال.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="fas fa-calendar-alt text-success ms-2"></i> 20-22 يونيو 2023: دورة "أسس إعداد دراسات الجدوى"</li>
+                            <li class="mb-2"><i class="fas fa-calendar-alt text-success ms-2"></i> 15-17 يوليو 2023: ورشة عمل "تحليل المخاطر في المشاريع الاستثمارية"</li>
+                            <li class="mb-2"><i class="fas fa-calendar-alt text-success ms-2"></i> 10-12 أغسطس 2023: دورة "التقييم المالي للمشاريع"</li>
+                        </ul>
+                        <a href="#" class="btn btn-custom mt-3">عرض جميع الفعاليات</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="card-title">المؤتمرات والفعاليات</h3>
+                        <p>نشارك بنشاط في المؤتمرات والفعاليات المحلية والدولية المتخصصة في مجال الاستثمار والاقتصاد، كما ننظم مؤتمرنا السنوي الذي يجمع الخبراء والمستثمرين.</p>
+                        <div class="mt-3">
+                            <h5>المؤتمر السنوي للاستثمار والتنمية 2023</h5>
+                            <p class="text-muted small mb-2">5-7 سبتمبر 2023 - فندق المملكة، الرياض</p>
+                            <p>يهدف المؤتمر إلى مناقشة أبرز الفرص الاستثمارية في المنطقة واستعراض أفضل الممارسات في إدارة المشاريع الاستثمارية.</p>
+                            <a href="#" class="btn btn-sm btn-outline-light mt-2">التفاصيل والتسجيل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="section">
+        <div class="container">
+            <h2 class="section-title">الأخبار</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <div class="d-flex">
+                            <img src="https://via.placeholder.com/150x150" class="img-fluid me-3" alt="صورة الخبر">
+                            <div>
+                                <h5>توقيع اتفاقية شراكة استراتيجية مع بنك الاستثمار</h5>
+                                <p class="text-muted small mb-2">1 يونيو 2023</p>
+                                <p>وقعت شركتنا اتفاقية شراكة استراتيجية مع بنك الاستثمار الوطني لتقديم خدمات دراسات الجدوى للمشاريع الممولة من البنك.</p>
+                                <a href="#" class="btn btn-sm btn-outline-light">قراءة المزيد</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <div class="d-flex">
+                            <img src="https://via.placeholder.com/150x150" class="img-fluid me-3" alt="صورة الخبر">
+                            <div>
+                                <h5>إطلاق منصة إلكترونية لخدمات الاستشارات عن بعد</h5>
+                                <p class="text-muted small mb-2">15 مايو 2023</p>
+                                <p>أطلقت شركتنا منصتها الإلكترونية الجديدة التي تتيح للعملاء الحصول على خدمات الاستشارات الاقتصادية عن بعد.</p>
+                                <a href="#" class="btn btn-sm btn-outline-light">قراءة المزيد</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <div class="d-flex">
+                            <img src="https://via.placeholder.com/150x150" class="img-fluid me-3" alt="صورة الخبر">
+                            <div>
+                                <h5>حصول الشركة على جائزة أفضل شركة استشارات اقتصادية</h5>
+                                <p class="text-muted small mb-2">3 مايو 2023</p>
+                                <p>حصلت شركتنا على جائزة أفضل شركة استشارات اقتصادية في حفل تكريم الشركات المتميزة الذي أقيم في الرياض.</p>
+                                <a href="#" class="btn btn-sm btn-outline-light">قراءة المزيد</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card-custom">
+                        <div class="d-flex">
+                            <img src="https://via.placeholder.com/150x150" class="img-fluid me-3" alt="صورة الخبر">
+                            <div>
+                                <h5>افتتاح فرع جديد في الإمارات العربية المتحدة</h5>
+                                <p class="text-muted small mb-2">20 أبريل 2023</p>
+                                <p>افتتحت شركتنا فرعها الجديد في دبي، الإمارات العربية المتحدة، بهدف توسيع نطاق خدماتها في منطقة الخليج.</p>
+                                <a href="#" class="btn btn-sm btn-outline-light">قراءة المزيد</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-custom">عرض جميع الأخبار</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section">
+        <div class="container">
+            <h2 class="section-title">مزايا التعامل معنا</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="card-title">سرعة في الأداء</h3>
+                        <p>نلتزم بتقديم خدماتنا في الوقت المحدد دون التأثير على جودة العمل.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="card-title">فريق متخصص</h3>
+                        <p>نمتلك فريقًا من الخبراء والمتخصصين في مختلف المجالات ذات الصلة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="card-title">سرية المعلومات</h3>
+                        <p>نضمن سرية كافة المعلومات والبيانات الخاصة بعملائنا.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="card-title">دقة في التحليل</h3>
+                        <p>نستخدم أحدث الأدوات والمنهجيات لضمان دقة النتائج والتوصيات.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3 class="card-title">تواصل مستمر</h3>
+                        <p>نحافظ على تواصل مستمر مع عملائنا لضمان تقديم أفضل الخدمات.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="card-title">حلول مبتكرة</h3>
+                        <p>نقدم حلولًا مبتكرة ومخصصة تناسب احتياجات كل عميل على حدة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 class="card-title">أسعار تنافسية</h3>
+                        <p>نقدم خدماتنا بأسعار تنافسية مع الحفاظ على أعلى معايير الجودة.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card-custom text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 class="card-title">دعم فني</h3>
+                        <p>نقدم دعمًا فنيًا متكاملًا قبل وبعد تقديم الخدمة لضمان رضا العملاء.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">اتصل بنا</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="card-title">ارسل لنا رسالة</h3>
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">الموضوع</label>
+                                <input type="text" class="form-control" id="subject">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">الرسالة</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-custom">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card-custom">
+                        <h3 class="card-title">معلومات التواصل</h3>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-map-marker-alt text-success ms-2"></i> العنوان</h5>
+                            <p>شارع الملك فهد، حي النخيل<br>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-phone text-success ms-2"></i> الهاتف</h5>
+                            <p>+966 11 234 5678<br>+966 50 123 4567</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-envelope text-success ms-2"></i> البريد الإلكتروني</h5>
+                            <p>info@feasibilitystudies.com<br>support@feasibilitystudies.com</p>
+                        </div>
+                        <div class="mb-4">
+                            <h5><i class="fas fa-clock text-success ms-2"></i> ساعات العمل</h5>
+                            <p>الأحد - الخميس: 8:00 ص - 6:00 م<br>الجمعة - السبت: مغلق</p>
+                        </div>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <img src="https://z-cdn-media.chatglm.cn/files/9fe8bdf2-6223-4cd6-869c-cfd6c46d643e_pasted_image_1757246251977.png?auth_key=1788782635-e329842fa0584badbd2e68ea163b89b6-0-b1451976198f21f7bdd545e98c7f7411" alt="شعار شركة دراسات الجدوى" class="footer-logo">
+                    <p>نقدم حلولًا متكاملة لدراسات الجدوى والاستشارات الاقتصادية لمساعدتك في اتخاذ قرارات استثمارية واثقة.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#blogs">المدونة</a></li>
+                        <li><a href="#careers">الوظائف</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4 class="footer-title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">دراسات الجدوى المالية</a></li>
+                        <li><a href="#">دراسات الجدوى الفنية</a></li>
+                        <li><a href="#">دراسات السوق</a></li>
+                        <li><a href="#">الاستشارات القانونية</a></li>
+                        <li><a href="#">دراسات الأثر البيئي</a></li>
+                        <li><a href="#">استشارات إدارة المشاريع</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4 class="footer-title">النشرة البريدية</h4>
+                    <p>اشترك في نشرتنا البريدية للحصول على آخر الأخبار والتحديثات.</p>
+                    <form class="mt-3">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="البريد الإلكتروني" required>
+                            <button class="btn btn-custom" type="submit">اشترك</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 شركة دراسات الجدوى. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Theme toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const html = document.documentElement;
+            
+            // Check for saved theme preference or default to dark mode
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            html.setAttribute('data-theme', currentTheme);
+            
+            // Update icon based on current theme
+            if (currentTheme === 'light') {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+            
+            // Toggle theme when the toggle is clicked
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                // Update the theme
+                html.setAttribute('data-theme', newTheme);
+                
+                // Update the icon
+                if (newTheme === 'light') {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+                
+                // Save the theme preference
+                localStorage.setItem('theme', newTheme);
+            });
+            
+            // 3D Tree Navigation
+            // Scene setup
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0); // Transparent background
+            document.getElementById('tree-container').appendChild(renderer.domElement);
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            directionalLight.position.set(1, 1, 1);
+            scene.add(directionalLight);
+            
+            // Create tree
+            const createTree = () => {
+                const treeGroup = new THREE.Group();
+                
+                // Tree trunk
+                const trunkGeometry = new THREE.CylinderGeometry(0.2, 0.3, 2, 8);
+                const trunkMaterial = new THREE.MeshPhongMaterial({ color: 0x8B4513 });
+                const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
+                trunk.position.y = 1;
+                treeGroup.add(trunk);
+                
+                // Create branches
+                const createBranch = (length, radius, position, rotation) => {
+                    const branchGeometry = new THREE.CylinderGeometry(radius * 0.7, radius, length, 8);
+                    const branchMaterial = new THREE.MeshPhongMaterial({ color: 0x8B4513 });
+                    const branch = new THREE.Mesh(branchGeometry, branchMaterial);
+                    
+                    branch.position.copy(position);
+                    branch.rotation.z = rotation;
+                    
+                    // Add leaves at the end of the branch
+                    const leavesGeometry = new THREE.SphereGeometry(radius * 3, 8, 8);
+                    const leavesMaterial = new THREE.MeshPhongMaterial({ color: 0x2ecc71 });
+                    const leaves = new THREE.Mesh(leavesGeometry, leavesMaterial);
+                    
+                    leaves.position.set(
+                        position.x + Math.cos(rotation) * length,
+                        position.y + Math.sin(rotation) * length,
+                        position.z
+                    );
+                    
+                    treeGroup.add(branch);
+                    treeGroup.add(leaves);
+                    
+                    // Add interactive point at the end of the branch
+                    const pointGeometry = new THREE.SphereGeometry(radius * 0.5, 8, 8);
+                    const pointMaterial = new THREE.MeshBasicMaterial({ 
+                        color: 0x2989d8, // Using the tertiary blue color from logo
+                        transparent: true,
+                        opacity: 0.7
+                    });
+                    const point = new THREE.Mesh(pointGeometry, pointMaterial);
+                    
+                    point.position.copy(leaves.position);
+                    point.userData = { section: `section-${treeGroup.children.length / 3}` };
+                    
+                    treeGroup.add(point);
+                    
+                    return { branch, leaves, point };
+                };
+                
+                // Create main branches
+                const branches = [
+                    createBranch(1.5, 0.1, new THREE.Vector3(0, 2, 0), -Math.PI / 4),
+                    createBranch(1.5, 0.1, new THREE.Vector3(0, 2, 0), Math.PI / 4),
+                    createBranch(1.2, 0.08, new THREE.Vector3(0, 2.5, 0), -Math.PI / 6),
+                    createBranch(1.2, 0.08, new THREE.Vector3(0, 2.5, 0), Math.PI / 6),
+                    createBranch(1.0, 0.06, new THREE.Vector3(0, 2.8, 0), -Math.PI / 8),
+                    createBranch(1.0, 0.06, new THREE.Vector3(0, 2.8, 0), Math.PI / 8)
+                ];
+                
+                return treeGroup;
+            };
+            
+            const tree = createTree();
+            scene.add(tree);
+            
+            // Position camera
+            camera.position.z = 5;
+            camera.position.y = 2;
+            
+            // Mouse interaction
+            const raycaster = new THREE.Raycaster();
+            const mouse = new THREE.Vector2();
+            
+            function onMouseMove(event) {
+                // Calculate mouse position in normalized device coordinates
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+                
+                // Update the picking ray with the camera and mouse position
+                raycaster.setFromCamera(mouse, camera);
+                
+                // Calculate objects intersecting the picking ray
+                const intersects = raycaster.intersectObjects(tree.children);
+                
+                // Reset all points
+                tree.children.forEach(child => {
+                    if (child.userData.section) {
+                        child.material.color.set(0x2989d8); // Reset to tertiary blue
+                        child.material.opacity = 0.7;
+                        child.scale.set(1, 1, 1);
+                    }
+                });
+                
+                // Highlight intersected point
+                if (intersects.length > 0) {
+                    const intersectedObject = intersects[0].object;
+                    if (intersectedObject.userData.section) {
+                        intersectedObject.material.color.set(0x2ecc71); // Change to accent green on hover
+                        intersectedObject.material.opacity = 1;
+                        intersectedObject.scale.set(1.2, 1.2, 1.2);
+                        document.body.style.cursor = 'pointer';
+                    } else {
+                        document.body.style.cursor = 'url(\'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%232ecc71" d="M16,1 C8,1 2,7 2,15 C2,23 8,29 16,29 C24,29 30,23 30,15 C30,7 24,1 16,1 Z M16,3 C22.6,3 28,8.4 28,15 C28,21.6 22.6,27 16,27 C9.4,27 4,21.6 4,15 C4,8.4 9.4,3 16,3 Z M16,6 C11,6 7,10 7,15 C7,20 11,24 16,24 C21,24 25,20 25,15 C25,10 21,6 16,6 Z"/></svg>\') 16 16, auto';
+                    }
+                } else {
+                    document.body.style.cursor = 'url(\'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%232ecc71" d="M16,1 C8,1 2,7 2,15 C2,23 8,29 16,29 C24,29 30,23 30,15 C30,7 24,1 16,1 Z M16,3 C22.6,3 28,8.4 28,15 C28,21.6 22.6,27 16,27 C9.4,27 4,21.6 4,15 C4,8.4 9.4,3 16,3 Z M16,6 C11,6 7,10 7,15 C7,20 11,24 16,24 C21,24 25,20 25,15 C25,10 21,6 16,6 Z"/></svg>\') 16 16, auto';
+                }
+            }
+            
+            function onClick(event) {
+                // Calculate mouse position in normalized device coordinates
+                mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+                
+                // Update the picking ray with the camera and mouse position
+                raycaster.setFromCamera(mouse, camera);
+                
+                // Calculate objects intersecting the picking ray
+                const intersects = raycaster.intersectObjects(tree.children);
+                
+                // Navigate to section if point is clicked
+                if (intersects.length > 0) {
+                    const intersectedObject = intersects[0].object;
+                    if (intersectedObject.userData.section) {
+                        const sectionId = intersectedObject.userData.section;
+                        const section = document.getElementById(sectionId.replace('section-', ''));
+                        if (section) {
+                            section.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                }
+            }
+            
+            window.addEventListener('mousemove', onMouseMove);
+            window.addEventListener('click', onClick);
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                // Gentle swaying motion
+                tree.rotation.z = Math.sin(Date.now() * 0.001) * 0.05;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Form submission
+            const contactForm = document.querySelector('#contact form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Here you would normally send the form data to a server
+                    // For this example, we'll just show a success message
+                    const formElements = this.elements;
+                    let isValid = true;
+                    
+                    // Simple validation
+                    for (let i = 0; i < formElements.length; i++) {
+                        if (formElements[i].hasAttribute('required') && !formElements[i].value) {
+                            isValid = false;
+                            formElements[i].classList.add('is-invalid');
+                        } else {
+                            formElements[i].classList.remove('is-invalid');
+                        }
+                    }
+                    
+                    if (isValid) {
+                        // Create success message
+                        const successMessage = document.createElement('div');
+                        successMessage.className = 'alert alert-success mt-3';
+                        successMessage.textContent = 'تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا.';
+                        
+                        // Insert success message after the form
+                        this.parentNode.appendChild(successMessage);
+                        
+                        // Reset form
+                        this.reset();
+                        
+                        // Remove success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.remove();
+                        }, 5000);
+                    }
+                });
+            }
+            
+            // Newsletter subscription
+            const newsletterForm = document.querySelector('footer form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const emailInput = this.querySelector('input[type="email"]');
+                    if (emailInput.value) {
+                        // Create success message
+                        const successMessage = document.createElement('div');
+                        successMessage.className = 'alert alert-success mt-2';
+                        successMessage.textContent = 'شكرًا لاشتراكك في نشرتنا البريدية!';
+                        
+                        // Insert success message after the form
+                        this.appendChild(successMessage);
+                        
+                        // Reset form
+                        this.reset();
+                        
+                        // Remove success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.remove();
+                        }, 5000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
